@@ -490,14 +490,7 @@ func evalInput(input string, p *CommandParams) string {
 		evalres, errs, formatted := repl.EvalStringWithOption(context.Background(), cfg, input)
 		grolMutex.Unlock()
 		if (p.formatMode || p.compactMode || p.debugParenMode) && formatted != "" {
-			res = botMention() + " -f"
-			if p.compactMode {
-				res = botMention() + " -c"
-			}
-			if p.debugParenMode {
-				res = botMention() + " -d"
-			}
-			res += "\n```go\n" + formatted + "``` produces: "
+			res = "```go\n" + formatted + "``` produces: "
 		}
 		evalres = strings.TrimSpace(evalres)
 		p.hasErrors = len(errs) > 0
